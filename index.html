@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcGIS JS Assignment</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css" />
+    <style>
+        html, body, #viewDiv { padding: 0; margin: 0; height: 100%; width: 100%; }
+    </style>
+</head>
+<body>
+    <div id="viewDiv"></div>
+    
+    <script src="https://js.arcgis.com/4.28/"></script>
+    <script>
+    require([
+  "esri/Map",
+  "esri/views/MapView",
+  "esri/widgets/Sketch",
+  "esri/widgets/Home",
+  "esri/widgets/Search",
+  "esri/widgets/ScaleBar",
+  "esri/widgets/BasemapGallery",
+  "esri/layers/GraphicsLayer"
+], (Map, MapView, Sketch, Home, Search, ScaleBar, BasemapGallery, GraphicsLayer) => {
+
+  // 1. Create a Graphics Layer to store your sketches/drawings
+  const tempGraphicsLayer = new GraphicsLayer();
+
+  // 2. Initialize the Map
+  const map = new Map({
+    basemap: "topo-vector",
+    layers: [tempGraphicsLayer]
+  });
+
+  // 3. Initialize the Map View
+  const view = new MapView({
+    container: "viewDiv",
+    map: map,
+    zoom: 14,
+    center: [-79.87, 43.25] // Hamilton, ON coordinates
+  });
+
+  // --- WIDGETS SECTION ---
+
+  // Home Widget (Required)
+  const homeBtn = new Home({ view: view });
+  view.ui.add(homeBtn, "top-left");
+
+  // Sketch Widget (Required)
+  const sketchWidget = new Sketch({
+    view: view,
+    layer: tempGraphicsLayer,
+    creationMode: "update"
+  });
+  view.ui.add(sketchWidget, "top-right");
+
+  // Search Widget (Additional 1)
+  const searchWidget = new Search({ view: view });
+  view.ui.add(searchWidget, "top-right");
+
+  // ScaleBar Widget (Additional 2)
+  const scaleBar = new ScaleBar({ view: view, unit: "metric" });
+  view.ui.add(scaleBar, "bottom-left");
+
+  // Basemap Gallery (Additional 3)
+  const basemapGallery = new BasemapGallery({ view: view });
+  view.ui.add(basemapGallery, "bottom-right");
+
+});
+    </script>
+</body>
+</html>
